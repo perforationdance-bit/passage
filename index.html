@@ -33,6 +33,11 @@ a{color:inherit;text-underline-offset:3px}
 #tabs button[aria-current=page]{color:var(--ink);border-top-color:var(--brick)}
 #tabs svg{display:block;margin:auto}
 @media(min-width:800px){:root{--bar:52px}body{padding:52px 0 0}#tabs{bottom:auto;top:0;grid-template-columns:1fr repeat(5,104px) 56px;border:0;border-bottom:1px solid var(--line);padding:0 24px}#tabs::before{content:"The Thomas descent";font:700 17px/52px var(--h)}#tabs button{height:52px;font-size:15px;border-top:0;margin:0;border-bottom:3px solid transparent}#tabs button[aria-current=page]{border-bottom-color:var(--brick)}}
+img{display:block;max-width:100%;height:auto}
+.fig{display:block;width:100%;margin:14px 0 16px}.fig img{border-radius:3px;max-height:340px;width:auto;background:rgba(128,150,155,.18)}.fig span{display:block;margin-top:7px;font-size:14px;line-height:1.4;max-width:58ch}.fig span b{display:block;font:700 15.5px/1.3 var(--h);margin-bottom:2px}
+.strip{display:flex;align-items:flex-start;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 16px;margin:16px -16px 18px;padding:0 16px 6px;scrollbar-width:none}.strip::-webkit-scrollbar{display:none}
+.strip button{flex:none;scroll-snap-align:start}.strip img{height:160px;width:auto;max-width:270px;object-fit:cover;border-radius:3px;background:rgba(128,150,155,.18)}.strip span{display:block;margin-top:6px;font-size:14px;line-height:1.3}
+.strip.tall img{height:250px}.strip.tall span{max-width:200px!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>
@@ -79,6 +84,8 @@ a{color:inherit;text-underline-offset:3px}
 .c.broken{border:1.5px solid var(--lamp)}.c.sp b{font-size:14.5px;font-weight:500}
 .c:hover{filter:brightness(.94)}
 .note{display:none}
+.win .fig{grid-column:2/-1;margin:6px 0 12px}.win .fig img{width:100%;max-height:none}#tales summary{display:grid;grid-template-columns:58px 1fr;gap:0 14px;align-items:center}#tales summary img{grid-row:1/3;width:58px;height:58px;border-radius:3px}#tales summary h3{align-self:end}#tales summary span{align-self:start}
+.shield{float:right;margin:0 0 6px 18px}.shield img{width:74px}
 .foot{margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.25)}
 #tales details{scroll-margin-top:var(--bar,0px)}#tales summary{padding:16px 34px 16px 0}#tales h3{font-size:22px}
 .brk{display:block;width:100%;height:26px;background:var(--z4)}.brk path{fill:var(--z5)}
@@ -95,7 +102,7 @@ a{color:inherit;text-underline-offset:3px}
 .deep button{display:block;padding:11px 0;margin:-11px 0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .deep p{margin:2px 0 0;font-size:15.5px;line-height:1.45;max-width:52ch}.deep .who{font-size:13.5px;color:var(--lamp);margin-top:3px}
 #tales .fin{margin:0 0 16px;font-size:16px;max-width:62ch}#tales .srcs{margin:0 0 22px;font-size:14px;line-height:1.9;max-width:none;color:#c9d4d6}#tales .srcs a{margin-right:14px;white-space:nowrap}
-@media(min-width:800px){.shaft li{grid-template-columns:72px 280px 250px 1fr;gap:6px}.note{display:block;align-self:center;padding-left:18px;font-size:15px;line-height:1.4;opacity:.92}.c b{font-size:16.5px}.zone h2{font-size:30px}}
+@media(min-width:800px){.shaft li{grid-template-columns:72px 280px 250px 1fr;gap:6px}.note{display:block;align-self:center;padding-left:18px;font-size:15px;line-height:1.4;opacity:.92}.c b{font-size:16.5px}.zone h2{font-size:30px}.win .fig{display:grid;grid-template-columns:400px 1fr;align-items:end}.win .fig span{padding-left:18px;font-size:15px}.shield{float:none;position:absolute;right:0;top:0}.shield img{width:104px}#h2z{position:relative;min-height:112px}#h2z p{max-width:60ch;padding-right:20px}.strip{flex-wrap:wrap;margin-inline:0;padding-inline:0}}
 </style>
 <div class="sky">
 <svg viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -116,6 +123,7 @@ a{color:inherit;text-underline-offset:3px}
 </div>
 <div class="zone" id="z1"><div class="wrap">
 <svg id="fan" viewBox="0 0 400 200" role="group" aria-label="Sean, his parents and grandparents"></svg>
+<div id="top"></div>
 <header id="h1z"></header><ol class="shaft" id="s1"></ol></div></div>
 <div class="zone" id="z2"><div class="wrap"><header id="h2z"></header><ol class="shaft" id="s2"></ol></div></div>
 <div class="zone" id="z3"><div class="wrap"><header id="h3z"></header><ol class="shaft" id="s3"></ol>
@@ -173,7 +181,7 @@ td:nth-child(2):nth-last-child(2){white-space:nowrap}
 .pin span{position:absolute;white-space:nowrap;font-size:14px;font-weight:600;line-height:16px;pointer-events:none;text-shadow:0 0 3px var(--land),0 0 3px var(--land),0 0 3px var(--land)}
 .pin .r{left:10px;top:-8px}.pin .l{right:10px;top:-8px}.pin .b{top:9px;left:0;transform:translateX(-50%)}.pin .t{bottom:9px;left:0;transform:translateX(-50%)}.pin .bc{top:9px;left:-8px}.pin .tr{left:10px;top:-18px}.pin .br{left:10px;top:1px}
 .gaz{list-style:none;padding:0;margin:8px 0 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 32px}
-.gaz button{width:100%;height:100%;padding:12px 0;border-top:1px solid var(--line)}.gaz b{font:700 17px/1.3 var(--h);display:block}.gaz button:hover b{text-decoration:underline;text-underline-offset:3px}
+.gaz button{width:100%;height:100%;padding:12px 0;border-top:1px solid var(--line)}.gaz button{display:grid;grid-template-columns:1fr auto;gap:0 14px;align-items:start}.gaz img{width:92px;height:69px;object-fit:cover;border-radius:3px}.gaz b{font:700 17px/1.3 var(--h);display:block}.gaz button:hover b{text-decoration:underline;text-underline-offset:3px}
 </style>
 <div class="wrap"><div class="head"><h1>Six hundred years within ten miles</h1><p>Every birthplace in the direct line from about 1307 to 1935 is within ten miles of Constantine church. Then somebody passed an exam.</p></div>
 <div class="chips" id="views" role="group" aria-label="Map" style="margin-top:18px"></div><div class="map" id="map"></div><ul class="gaz" id="gaz"></ul></div>
@@ -185,14 +193,14 @@ td:nth-child(2):nth-last-child(2){white-space:nowrap}
 .cite{white-space:nowrap;color:var(--brick);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}
 .fix{list-style:none;margin:14px 0 0;padding:0;columns:2 340px;column-gap:40px}.fix li{padding:11px 0;border-top:1px solid var(--line);break-inside:avoid}
 .band{background:var(--wash);margin:0 calc(50% - 50vw);padding:30px max(16px,calc(50vw - 524px))}
-.want b{font-family:var(--h)}
+.want b{font-family:var(--h)}.story .fig{margin:4px 0 12px}.story .fig img{max-height:240px}.story .fig span{color:var(--mute)}.creds summary{cursor:pointer;min-height:44px;padding:11px 0;font-weight:600}.creds button{text-decoration:underline;text-underline-offset:3px}.creds li{font-size:15px}
 .two{display:grid;gap:30px}
 @media(min-width:800px){.two{grid-template-columns:1fr 1fr;gap:34px 48px}}
 </style>
 <div class="wrap"><div class="head"><h1>What the papers say</h1><p>The line in brief, where records conflict, and what to look for next.</p></div>
 <div class="story"><div class="two" id="story"></div>
 <div class="band"><h2>Where records conflict</h2><p>Fourteen points where the family appendix has one thing and another source has something else. Both are given.</p><ol class="fix" id="fix"></ol></div>
-<div class="two"><div><h2>What to look for next</h2><ul class="fix want" id="want" style="columns:1"></ul></div><div><h2>Sources</h2><ul class="fix" id="src" style="columns:1"></ul></div></div></div></div>
+<div class="two"><div><h2>What to look for next</h2><ul class="fix want" id="want" style="columns:1"></ul></div><div><h2>Sources</h2><ul class="fix" id="src" style="columns:1"></ul><details class="creds"><summary>Picture credits</summary><p>From Wikimedia Commons, each linked to its page there. Some are cropped.</p><ul class="fix" id="credits" style="columns:1"></ul></details></div></div></div></div>
 </section>
 </main>
 <nav id="tabs" aria-label="Views"><button data-v="tree">Tree</button><button data-v="papers">Papers</button><button data-v="timeline">Timeline</button><button data-v="places">Places</button><button data-v="story">Story</button><button id="findb" aria-label="Search"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9.5" cy="9.5" r="6"/><path d="M14 14l5 5"/></svg></button></nav>
@@ -202,7 +210,7 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--paper);width:100%;ma
 dialog::backdrop{background:rgba(8,18,23,.55)}
 .in{padding:20px 18px 26px}.in h2{font-size:27px;padding-right:44px}.in h3{font-size:17px;margin:20px 0 6px}
 .x{position:sticky;top:0;float:right;width:48px;height:48px;display:grid;place-items:center;font-size:26px;background:var(--paper);border-radius:0 12px 0 24px;z-index:1}
-.rel{color:var(--mute);margin-top:4px}.in dl{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;margin:14px 0}.in dt{color:var(--mute)}.in dd{margin:0}
+.rel{color:var(--mute);margin-top:4px}.in .strip{margin-inline:-18px;padding-inline:18px;scroll-padding:0 18px}.in .fig img{max-height:300px}.in .fig span,.in .strip span{color:var(--mute)}.full{margin:14px 0}.full img{max-height:64vh;width:auto;border-radius:3px}.by{margin-top:8px;font-size:14px;color:var(--mute)}.in dl{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;margin:14px 0}.in dt{color:var(--mute)}.in dd{margin:0}
 .proof{background:var(--wash);padding:12px 14px;border-radius:4px;margin-top:16px;font-size:15px}.proof b{display:block;margin-bottom:2px}
 .go{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}.go button{min-height:44px;padding:8px 13px;border:1px solid var(--line);border-radius:4px;line-height:1.25;font-size:15px}.go button:hover{border-color:var(--ink)}
 .walk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}.walk button{min-height:50px;background:var(--ink);color:var(--paper);border-radius:4px;padding:8px 12px;font-size:14px;line-height:1.25}.walk b{display:block;font-family:var(--h);font-size:15px}
@@ -581,6 +589,72 @@ const GEO=[{"id":"meneage","bb":[-5.6,49.98,-4.98,50.345],"w":1000,"h":919.0,"k"
 
 </script>
 <script>
+/* The pictures: file, size, title, caption, credit, people, date of the picture, place, source page */
+const IMG={
+carnkie:{"f":"carnkie.webp","w":566,"h":754,"t":"Engine house at Carnkie","c":"Donald Thomas was born in this mining village, in the bungalow his father Harold built.","by":"Philip Halling, CC BY-SA 2.0","p":["donald","harold"],"l":"Carnkie","u":"https://commons.wikimedia.org/wiki/File:Engine_house,_Carnkie_-_geograph.org.uk_-_3805883.jpg"},
+redruth:{"f":"redruth.webp","w":820,"h":525,"t":"Fore Street, Redruth","c":"A postcard from the 1900s. Amy Moyle was born at Redruth in 1903, and was married there.","by":"From Mark Crombie’s postcards. Public domain","p":["amy","stephen2"],"y":"1900s","l":"Redruth","u":"https://commons.wikimedia.org/wiki/File:Fore_Street,_REDRUTH,_Cornwall_POSTCARD_(50627656297).jpg"},
+balmaidens:{"f":"balmaidens.webp","w":820,"h":637,"t":"The Bal Maidens, by Emily Mary Osborn","c":"Girls from the mines, in the white bonnets they wore to work. Annie Maud Jory was one of the last bal maidens.","by":"National Museum Cardiff. Public domain","p":["annie"],"y":"1870","u":"https://commons.wikimedia.org/wiki/File:Emily_Mary_Osborn_-_The_Bal_Maidens_-_NMW_A_5012_-_National_Museum_Cardiff.jpg"},
+beverly:{"f":"beverly.webp","w":820,"h":660,"t":"The Beverly Hills Hotel","c":"Harold Thomas lived in Beverly Hills in the 1920s.","by":"Los Angeles Times, CC BY 4.0","p":["harold"],"y":"1925","l":"Beverly Hills","u":"https://commons.wikimedia.org/wiki/File:Beverly_Hills_Hotel,_1925.jpg"},
+melbourne:{"f":"melbourne.webp","w":612,"h":646,"t":"Flinders Street, Melbourne","c":"Harold, Amy and Donald were in Melbourne from 1949 to 1951.","by":"Ritter and Jeppesen Studios. Public domain","p":["donald","amy","harold"],"y":"about 1950","l":"Melbourne","u":"https://commons.wikimedia.org/wiki/File:Elevated_view_looking_south_east_across_Flinders_Street,_Melbourne,_Victoria.tif"},
+newcollege:{"f":"newcollege.webp","w":820,"h":392,"t":"The cloister at New College, Oxford","c":"Donald Thomas took a first in English at New College.","by":"Cliffkinch, CC BY-SA 4.0","p":["donald"],"l":"Oxford","u":"https://commons.wikimedia.org/wiki/File:New_College_Cloisters_Oxford.jpg"},
+hereford:{"f":"hereford.webp","w":820,"h":545,"t":"Hereford, from the Wye","c":"Donald Thomas taught at the college in Hereford. Caitlin and Sean grew up here.","by":"Philip Halling, CC BY-SA 2.0","p":["sean","donald"],"u":"https://commons.wikimedia.org/wiki/File:The_River_Wye_and_Hereford_Cathedral_-_geograph.org.uk_-_7192185.jpg"},
+truro:{"f":"truro.webp","w":820,"h":547,"t":"Truro, from the river","c":"Donald Thomas lived in Truro from 1987 until he died in 2023.","by":"Tim Green, CC BY 2.0","p":["donald"],"l":"Truro","u":"https://commons.wikimedia.org/wiki/File:Truro_Cathedral_and_the_River_Truro_(Taken_by_Flickr_user_2nd_January_2015).jpg"},
+staustell:{"f":"staustell.webp","w":820,"h":600,"t":"Holy Trinity, St Austell","c":"Amy died at St Austell in 1975.","by":"Len Williams, CC BY-SA 2.0","p":["amy"],"l":"St Austell","u":"https://commons.wikimedia.org/wiki/File:Holy_Trinity_Church,_St_Austell_-_geograph.org.uk_-_3048348.jpg"},
+miners:{"f":"miners.webp","w":820,"h":549,"t":"The 412 at Dolcoath Mine","c":"Men at work on the 412 fathom level, near Camborne. Stephen Moyle was a mineworker and carpenter in these years.","by":"Photograph by J. C. Burrow. Copy by Mellangoose, CC BY-SA 4.0","p":["stephen2"],"y":"1893","u":"https://commons.wikimedia.org/wiki/File:The_412,_Dolcoath_Mine_-_J_C_Burrows,_1893.png"},
+croust:{"f":"croust.webp","w":820,"h":551,"t":"Croust time at East Pool Mine","c":"Miners at croust, their meal break, photographed underground in the parish of Illogan. Stephen Moyle, tin miner, died at Illogan two years later.","by":"Photograph by J. C. Burrow. Copy by Mellangoose, CC BY-SA 4.0","p":["stephen1"],"y":"1893","l":"Illogan","u":"https://commons.wikimedia.org/wiki/File:Croust_Time,_East_Pool_Mine_-_J_C_Burrow,_1893.png"},
+manengine:{"f":"manengine.webp","w":808,"h":818,"t":"The man engine at Dolcoath","c":"Miners rode it up and down the shaft, stepping from rung to rung, with a candle on the hat for light.","by":"Photograph by J. C. Burrow. Public domain","p":["stephen1","peter2"],"y":"1893","u":"https://commons.wikimedia.org/wiki/File:Dolcoath_mine_man_engine.jpg"},
+porkellis:{"f":"porkellis.webp","w":476,"h":450,"t":"Engine house at Porkellis","c":"Porkellis is in Wendron. Thomas Tremayne gave evidence about a watercourse here in 1591, and Peter Moyle was a tin miner in the parish.","by":"Rod Allday, CC BY-SA 2.0","p":["thomas","peter2"],"l":"Porkellis","u":"https://commons.wikimedia.org/wiki/File:Engine_house_at_Porkellis_-_geograph.org.uk_-_906432.jpg"},
+illogan:{"f":"illogan.webp","w":716,"h":536,"t":"Illogan church","c":"Annie Maud Jory was born in this parish in 1894, and Stephen Moyle died here in 1895.","by":"Paul Barnett, CC BY-SA 2.0","p":["annie","stephen1"],"l":"Illogan","u":"https://commons.wikimedia.org/wiki/File:St_Illogan_Parish_Church_-_geograph.org.uk_-_7396827.jpg"},
+stagnes:{"f":"stagnes.webp","w":636,"h":420,"t":"Wheal Coates, St Agnes","c":"The parish where Annie Maud Jory broke ore on the dressing floors, from the age of ten.","by":"Ashley Dace, CC BY-SA 2.0","p":["annie"],"l":"St Agnes","u":"https://commons.wikimedia.org/wiki/File:Wheal_Coates_-_St_Agnes_-_geograph.org.uk_-_3124922.jpg"},
+chacewater:{"f":"chacewater.webp","w":820,"h":499,"t":"Chacewater","c":"The village where George Jory was born in 1866. His father and grandfather were sawyers.","by":"Vernon39. Public domain","p":["georgej","jamesj","richardj"],"l":"Chacewater","u":"https://commons.wikimedia.org/wiki/File:Chacewater_Roofscape_(DSCN0561).jpg"},
+wendron:{"f":"wendron.webp","w":820,"h":613,"t":"Wendron church","c":"The family’s parish from 1683. Frances Tremayne married John Moyle here in 1752, and their son Peter was baptised here in 1772.","by":"The National Churches Trust, CC BY 2.0","p":["frances","cuthbert2","cuthbert1","peter1"],"l":"Wendron","u":"https://commons.wikimedia.org/wiki/File:St_Wendrona,_Wendron,_Cornwall_(31332374037).jpg"},
+constantine:{"f":"constantine.webp","w":820,"h":613,"t":"Constantine church","c":"Four generations are in its registers, from Thomas Tremayne’s wedding in 1576 to Cuthbert’s baptism in 1659.","by":"Vernon White. Public domain","p":["thomas","robert","john4","cuthbert1"],"l":"Constantine","u":"https://commons.wikimedia.org/wiki/File:Saint_Constantine_Church_in_Constantine_Village_Kerrier_Cornwall.JPG"},
+trematon:{"f":"trematon.webp","w":654,"h":454,"t":"Trematon Castle, after J. M. W. Turner","c":"Katherine Porter’s family claimed descent from the hereditary porters of the castle.","by":"Engraved by Robert Wallis. Yale Center for British Art, CC0","p":["porter"],"y":"1830","u":"https://commons.wikimedia.org/wiki/File:Robert_Wallis_-_Trematon_Castle_-_B1977.14.13362_-_Yale_Center_for_British_Art.jpg"},
+sithney:{"f":"sithney.webp","w":640,"h":600,"t":"Sithney church","c":"The Antrons had their manor in this parish in the 1270s. Stephen Moyle married Amy Jeffery here in 1864.","by":"Jowaninpensans, CC BY-SA 4.0","p":["margery","antron","stephen1","amyj"],"l":"Sithney","u":"https://commons.wikimedia.org/wiki/File:Sithney_Parish_Church_(01).jpg"},
+helston:{"f":"helston.webp","w":820,"h":459,"t":"Coinagehall Street, Helston","c":"John de Tremayne sat in Parliament for Helston. The street is named after the hall where tin was tested and taxed.","by":"Dr Neil Clifton, CC BY-SA 2.0","p":["johnt","laurence"],"l":"Helston","u":"https://commons.wikimedia.org/wiki/File:Helston,_Coinagehall_Street_-_geograph.org.uk_-_1826050.jpg"},
+lelant:{"f":"lelant.webp","w":820,"h":537,"t":"St Uny’s church, Lelant","c":"Elizabeth Pata’s family came from Lelant.","by":"Bill Boaden, CC BY-SA 2.0","p":["pata","patasr"],"l":"Lelant","u":"https://commons.wikimedia.org/wiki/File:Church_of_St_Uny,_Lelant_-_geograph.org.uk_-_4064001.jpg"},
+stkeverne:{"f":"stkeverne.webp","w":540,"h":456,"t":"St Keverne church","c":"William and Michael Tremayne lived in this parish, where the Cornish Rebellion began in 1497.","by":"Dr Neil Clifton, CC BY-SA 2.0","p":["william3","michael1","nichola"],"l":"St Keverne","u":"https://commons.wikimedia.org/wiki/File:St._Keverne,_S._Keverne's_Church_-_geograph.org.uk_-_1837933.jpg"},
+angof:{"f":"angof.webp","w":550,"h":340,"t":"Thomas Flamank and Michael An Gof","c":"The leaders of the Cornish Rebellion of 1497, in bronze at St Keverne. The story is that William Tremayne joined them, in the year his son Michael was born.","by":"Trevor Harris, CC BY-SA 2.0","p":["michael1","william3"],"l":"St Keverne","u":"https://commons.wikimedia.org/wiki/File:Statue_of_Michael_Joseph_the_Smith_and_Thomas_Flamank_-_geograph.org.uk_-_1263309.jpg"},
+arms:{"f":"arms.webp","w":370,"h":427,"t":"The arms of Tremayne","c":"Three golden arms on red, joined at the shoulder, with the fists clenched.","by":"Drawn by Lobsterthermidor. Public domain","p":["laurence","john3","johnt"],"l":"Tremayne","u":"https://commons.wikimedia.org/wiki/File:TremayneArms.PNG"},
+quay:{"f":"quay.webp","w":636,"h":476,"t":"Tremayne Quay, on the Helford river","c":"The manor of Tremayne stood above this water, and the family took its name from it.","by":"Dr Duncan Pepper, CC BY-SA 2.0","p":["johnt","peter3","john2","richard","john3","laurence"],"l":"Tremayne","u":"https://commons.wikimedia.org/wiki/File:Tremayne_Quay_on_the_Helford_River_-_geograph.org.uk_-_746547.jpg"},
+loepool:{"f":"loepool.webp","w":820,"h":578,"t":"Penrose, across Loe Pool","c":"The Penroses were here by 1281. Elizabeth Penrose had married Laurence Tremayne by January 1449.","by":"Nilfanion, CC BY-SA 3.0","p":["penrose","johnpen","johnpen0"],"l":"Penrose","u":"https://commons.wikimedia.org/wiki/File:Penrose_across_the_Loe.jpg"},
+mount:{"f":"mount.webp","w":784,"h":430,"t":"St Michael’s Mount","c":"John Tremayne witnessed the monks’ deeds here in 1371. The St Aubyns bought the Mount in 1659 and live there still.","by":"Oscar Taylor, CC BY-SA 2.0","p":["john2","geoffrey"],"l":"St Michael’s Mount","u":"https://commons.wikimedia.org/wiki/File:St_Michael's_Mount_from_Marazion_Beach_-_geograph.org.uk_-_7412065.jpg"},
+effigy:{"f":"effigy.webp","w":820,"h":358,"t":"The knight in Georgeham church","c":"Said to be Sir Mauger de St Aubyn, keeper of Lundy, who died in 1294.","by":"Jack1956, CC0","p":["mauger","isabellap"],"y":"1290s","l":"Georgeham","u":"https://commons.wikimedia.org/wiki/File:Effigy_St_Georges_Georgeham.jpg"},
+lundy:{"f":"lundy.webp","w":820,"h":459,"t":"The castle on Lundy","c":"Sir Mauger de St Aubyn was keeper of the island.","by":"Nilfanion, CC BY-SA 3.0","p":["mauger"],"l":"Lundy","u":"https://commons.wikimedia.org/wiki/File:Marisco_Castle,_Lundy.jpg"},
+clowance:{"f":"clowance.webp","w":820,"h":392,"t":"Clowance","c":"It came to Geoffrey St Aubyn with his wife about 1380. His family stayed for more than four hundred years.","by":"Humphrey Bolton, CC BY-SA 2.0","p":["geoffrey","kemyell"],"l":"Clowance","u":"https://commons.wikimedia.org/wiki/File:Clowance_House_-_geograph.org.uk_-_3377167.jpg"},
+bodmin:{"f":"bodmin.webp","w":820,"h":401,"t":"St Petroc’s, Bodmin","c":"Sir Hugh Peverell died at Bodmin in 1259. John FitzSimon was its member of Parliament in 1373.","by":"Partonez, CC BY-SA 4.0","p":["fitzsr","hugh3"],"l":"Bodmin","u":"https://commons.wikimedia.org/wiki/File:Church_of_St_Petroc,_Bodmin.jpg"},
+sampford:{"f":"sampford.webp","w":640,"h":475,"t":"Sampford Peverell church","c":"The Devon Peverells’ own village, and given as Claricia’s birthplace.","by":"David Smith, CC BY-SA 2.0","p":["claricia","hugh3","hugh2"],"l":"Sampford Peverell","u":"https://commons.wikimedia.org/wiki/File:Great_Western_Canal_and_Sampford_Peverell_church_-_geograph.org.uk_-_4640229.jpg"},
+ermington:{"f":"ermington.webp","w":820,"h":613,"t":"Ermington church","c":"Matilda Peverel held Ermington from Henry I. It is given as the birthplace of Sir Richard and Sir Hugh.","by":"BrianAnalogue, CC BY-SA 3.0","p":["richardp","hugh1"],"l":"Ermington","u":"https://commons.wikimedia.org/wiki/File:Ermington_Church_from_SE.JPG"},
+lincoln:{"f":"lincoln.webp","w":820,"h":547,"t":"King Stephen’s army at Lincoln","c":"Baldwin FitzGilbert speaks for the king before the battle of 1141. William Peverel the Younger fought for Stephen, and was captured there.","by":"From a manuscript of Henry of Huntingdon’s history. Public domain","p":["younger"],"y":"about 1200","u":"https://commons.wikimedia.org/wiki/File:BattleOf_Lincoln.jpg"},
+nottingham:{"f":"nottingham.webp","w":796,"h":420,"t":"Nottingham Castle rock","c":"William Peverel kept the first castle on this rock for the Conqueror. The mansion on top is from the 1670s.","by":"John Sutton, CC BY-SA 2.0","p":["elder","younger"],"l":"Nottingham","u":"https://commons.wikimedia.org/wiki/File:Nottingham_Castle_and_the_Castle_Rock_(geograph_2036576).jpg"},
+peveril:{"f":"peveril.webp","w":820,"h":501,"t":"Peveril Castle, in the Peak","c":"Built by William Peverel the Elder. Henry II added the keep.","by":"Darren Copley, CC BY 2.0","p":["elder"],"l":"Peveril Castle","u":"https://commons.wikimedia.org/wiki/File:Peveril_Castle_keep,_2009.jpg"},
+hatfield:{"f":"hatfield.webp","w":820,"h":482,"t":"The priory church, Hatfield Peverel","c":"By tradition Maud founded the priory and was buried in the chancel.","by":"Paul Farmer, CC BY-SA 2.0","p":["maud","ranulph"],"l":"Hatfield Peverel","u":"https://commons.wikimedia.org/wiki/File:The_ancient_priory_church_of_St._Andrew,_Hatfield_Peverel_-_geograph.org.uk_-_1889167.jpg"},
+domesday:{"f":"domesday.webp","w":820,"h":440,"t":"Domesday Book","c":"Ranulph Peverel’s hide at Hampstead is in it, and so are William Peverel’s 162 manors.","by":"Drawing from a book by William Andrews, 1900. Public domain","p":["ranulph","elder"],"y":"1086","u":"https://commons.wikimedia.org/wiki/File:Domesday-book-1804x972.jpg"},
+hampstead:{"f":"hampstead.webp","w":820,"h":667,"t":"Hampstead Heath with a Bonfire, by John Constable","c":"Ranulph Peverel had an estate at Hampstead in 1086. It was worth five shillings.","by":"Yale Center for British Art. Public domain","p":["ranulph"],"y":"about 1822","l":"Hampstead","u":"https://commons.wikimedia.org/wiki/File:John_Constable_-_Hampstead_Heath,_with_a_Bonfire_-_Google_Art_Project.jpg"},
+conqueror:{"f":"conqueror.webp","w":772,"h":696,"t":"William, in the Bayeux Tapestry","c":"Duke William sits between his half-brothers, Bishop Odo and Robert of Mortain.","by":"Bayeux Tapestry, scene 44. Public domain","p":["conqueror"],"y":"1070s","u":"https://commons.wikimedia.org/wiki/File:Bayeux_Tapestry_scene44_William_Odo_Robert.jpg"},
+falaise:{"f":"falaise.webp","w":538,"h":410,"t":"The castle at Falaise","c":"William was born at Falaise about 1028. His son Henry I built the great square keep.","by":"Rene Boulay, CC BY-SA 3.0","p":["conqueror"],"l":"Falaise","u":"https://commons.wikimedia.org/wiki/File:Calvados_Falaise_Chateau_Guillaume_Le_Conquerant_Basse-Cour_Vue_Donjon_23042016_-_panoramio.jpg"},
+rollo:{"f":"rollo.webp","w":554,"h":676,"t":"Rollo, in Rouen","c":"The Viking who founded Normandy, five generations before the Conqueror. William died at Rouen in 1087.","by":"Man vyi. Public domain","p":["conqueror"],"l":"Rouen","u":"https://commons.wikimedia.org/wiki/File:Rollo_of_Normandy_statue_Rouen_c.jpg"},
+temple:{"f":"temple.webp","w":655,"h":492,"t":"The Salt Lake Temple","c":"John Rowe Moyle, a stonemason from Wendron, is said to have cut the first line of this stone.","by":"Farragutful, CC BY-SA 4.0","p":["peter2"],"l":"Alpine, Utah","u":"https://commons.wikimedia.org/wiki/File:2019_Salt_Lake_Temple_04.jpg"},
+sleipnir:{"f":"sleipnir.webp","w":688,"h":856,"t":"Odin on Sleipnir","c":"The god on his horse with eight legs, from an Icelandic manuscript.","by":"Jakob Sigurðsson. Public domain","p":[],"y":"1760s","u":"https://commons.wikimedia.org/wiki/File:S%C3%81M_66,_80v,_Odin_on_Sleipnir.jpg"},
+cow:{"f":"cow.webp","w":664,"h":852,"t":"Audhumla and Buri","c":"The cow licks Odin’s grandfather out of the ice, in the same manuscript.","by":"Jakob Sigurðsson. Public domain","p":[],"y":"1760s","u":"https://commons.wikimedia.org/wiki/File:S%C3%81M_66,_74r,_Au%C3%B0umbla_and_B%C3%BAri.jpg"},
+snow:{"f":"snow.webp","w":820,"h":361,"t":"The shapes of snow","c":"A woodcut from Olaus Magnus’s history of the northern peoples.","by":"Olaus Magnus. Public domain","p":[],"y":"1555","u":"https://commons.wikimedia.org/wiki/File:Olaus_Magnus_-_On_the_Varying_Shapes_of_Snow.jpg"},
+ark:{"f":"ark.webp","w":558,"h":468,"t":"Noah’s family leave the Ark","c":"From the Bedford Hours, painted in Paris.","by":"British Library, Add MS 18850. Public domain","p":[],"y":"1420s","u":"https://commons.wikimedia.org/wiki/File:Exit_from_Noah's_Ark_-_British_Library_Add_MS_18850_f16v_(detail).jpg"},
+zeus:{"f":"zeus.webp","w":408,"h":554,"t":"Zeus","c":"A marble found at Smyrna in 1680, and now in the Louvre.","by":"Marie-Lan Nguyen. Public domain","p":[],"u":"https://commons.wikimedia.org/wiki/File:Jupiter_Smyrna_Louvre_Ma13.jpg"},
+arthur:{"f":"arthur.webp","w":442,"h":630,"t":"King Arthur","c":"From a set of tapestries of nine heroes. His badge is three gold crowns.","by":"The Metropolitan Museum of Art, New York, CC0","p":[],"y":"about 1400","u":"https://commons.wikimedia.org/wiki/File:King_Arthur_(from_the_Nine_Heroes_Tapestries)_MET_DP118004_(cropped).jpg"},
+moses:{"f":"moses.webp","w":530,"h":602,"t":"Moses at the Red Sea","c":"Painted by William de Brailes, who had his workshop in Oxford. Medieval artists often gave Moses horns.","by":"The Walters Art Museum, Baltimore. Public domain","p":[],"y":"about 1250","u":"https://commons.wikimedia.org/wiki/File:William_de_Brailes_-_The_Crossing_of_the_Red_Sea_(Exodus_14_-26-30)_-_Walters_W10610R_-_Full_Page.jpg"},
+devil:{"f":"devil.webp","w":365,"h":582,"t":"The Devil","c":"His portrait fills a page of the Codex Gigas, the largest medieval manuscript in the world.","by":"National Library of Sweden. Public domain","p":[],"y":"1200s","u":"https://commons.wikimedia.org/wiki/File:Codex_Gigas_devil.jpg"},
+excalibur:{"f":"excalibur.webp","w":383,"h":498,"t":"Sir Bedivere gives Excalibur back to the lake","c":"Drawn by Aubrey Beardsley for the Morte d’Arthur.","by":"Aubrey Beardsley. Public domain","p":["penrose"],"y":"1894","u":"https://commons.wikimedia.org/wiki/File:Bedivere.jpg"}
+};
+/* Where they go */
+const TOP=["carnkie","redruth","balmaidens","beverly","melbourne","newcollege","hereford","truro"];
+const WIN={"stephen2":"miners","stephen1":"croust","cuthbert1":"wendron","thomas":"constantine","michael1":"angof","laurence":"loepool","john2":"mount","margery":"quay","claricia":"sampford","richardp":"ermington","younger":"lincoln","elder":"peveril","maud":"conqueror"};
+const LODEPIC={"Penrose and St Aubyn":["effigy","loepool","lundy","mount","clowance"],"Tregeminion":["stkeverne"],"Bosawsack":["constantine"],"FitzSimon":["bodmin"],"Skewes and Jory":["balmaidens","stagnes","chacewater","illogan"]};
+const TALEPIC={"odin":["sleipnir","cow"],"weather":["snow"],"adam":["ark"],"zeus":["zeus"],"arthur":["arthur"],"moses":["moses"],"devil":["devil"],"land":["excalibur"]};
+const PAPERPIC={"d1086h":["domesday","hampstead"],"d1086n":["domesday","peveril"],"d1294":["effigy"],"d1302":["sithney"],"d1323":["helston"],"d1371":["mount"],"d1387":["quay"],"d1423":["lelant"],"d1449t":["loepool"],"d1489":["stkeverne"],"d1543":["stkeverne"],"d1576":["constantine"],"d1591":["porkellis"],"d1659":["constantine"],"d1752":["wendron"],"d1772":["wendron"],"d1864":["sithney"],"d1867":["chacewater"],"d1915":["balmaidens"],"d1923":["redruth"],"d1949":["melbourne"]};
+const STORYPIC={"The manor":"quay","Michael and the rebellion":"angof","The Norman marriage":"sampford","The namesake in Utah":"temple","The other blue blood":"effigy","Maureen’s side":"stagnes","Bodilly, 1851":"manengine"};
+
+</script>
+<script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const EV={found:'Record found',cited:'Record cited in print',fam:'Known to the family',open:'From the genealogists',unsure:'Uncertain',broken:'Records conflict'};
@@ -595,6 +669,14 @@ function kin(p,add=0){
   return `${g-2}× great-${w[1]}`;
 }
 
+/* ---------- pictures ---------- */
+const img=(k,alt)=>{const i=IMG[k];return `<img src="img/${i.f}" width="${i.w}" height="${i.h}" alt="${alt==null?i.t:alt}" loading="lazy" decoding="async">`};
+const dated=k=>IMG[k].t+(IMG[k].y?`, ${IMG[k].y}`:'');
+const fig=(k,c='')=>`<button class="fig ${c}" data-i="${k}">${img(k,'')}<span><b>${dated(k)}</b> ${IMG[k].c}</span></button>`;
+const strip=(ks,c='')=>`<div class="strip ${c}">${ks.map(k=>`<button data-i="${k}">${img(k,'')}<span style="max-width:${Math.min(270,Math.max(118,Math.round(IMG[k].w/IMG[k].h*160)))}px">${dated(k)}</span></button>`).join('')}</div>`;
+const figs=(ks,c)=>!ks||!ks.length?'':ks.length>1?strip(ks,c):fig(ks[0],c);
+const of=id=>Object.keys(IMG).filter(k=>IMG[k].p.includes(id));
+
 /* ---------- tree ---------- */
 const pol=(r,a)=>{const t=a*Math.PI/180;return [200+r*Math.cos(t),r*Math.sin(t)].map(v=>v.toFixed(1)).join(' ')};
 const wedge=(r0,r1,a0,a1)=>`M${pol(r0,a0)}L${pol(r1,a0)}A${r1} ${r1} 0 0 1 ${pol(r1,a1)}L${pol(r0,a1)}A${r0} ${r0} 0 0 0 ${pol(r0,a0)}Z`;
@@ -608,18 +690,18 @@ $('#fan').innerHTML=FAN.map(([id,r0,r1,a0,a1,t])=>{
 const cell=(id,cls='')=>{const p=P[id];return `<button class="c ${p.ev} ${cls}" data-p="${id}"><b>${p.n}</b><small>${p.y||kin(p)}</small></button>`};
 const dig=y=>{const m=/\d{4}/.exec(y||'');return m?m[0]:''};
 ZONES.forEach((z,i)=>{
-  $(`#h${i+1}z`).innerHTML=`<h2>${z.h}</h2><p>${z.p}</p>`+(i?'':`<p class="how">The pedigree is the work of genealogists. The shading shows what else has been found for each step.</p><ul class="key">${Object.entries({...EV,found:'On record, or known to the family'}).filter(([k])=>k!=='fam').map(([k,v])=>`<li><i class="${k}"></i>${v}</li>`).join('')}</ul><button id="tolodes">Side lodes: the wives’ families</button><button id="totales">Below the mine: gods, giants and the Devil</button>`);
+  $(`#h${i+1}z`).innerHTML=(i===1?`<button class="shield" data-i="arms">${img('arms')}</button>`:'')+`<h2>${z.h}</h2><p>${z.p}</p>`+(i?'':`<p class="how">The pedigree is the work of genealogists. The shading shows what else has been found for each step.</p><ul class="key">${Object.entries({...EV,found:'On record, or known to the family'}).filter(([k])=>k!=='fam').map(([k,v])=>`<li><i class="${k}"></i>${v}</li>`).join('')}</ul><button id="tolodes">Side lodes: the wives’ families</button><button id="totales">Below the mine: gods, giants and the Devil</button>`);
   $(`#s${i+1}`).innerHTML=LINE.slice(z.from,z.to+1).map(id=>{
     const p=P[id],m=MATE[id];
-    return `<li><span class="yr">${dig(p.y)}</span><div>${cell(id)}</div><div>${m?cell(m,'sp'):''}${id==='maud'?cell('ranulph','sp'):''}</div><span class="note">${p.nt||''}</span></li>`}).join('');
+    return `<li><span class="yr">${dig(p.y)}</span><div>${cell(id)}</div><div>${m?cell(m,'sp'):''}${id==='maud'?cell('ranulph','sp'):''}</div><span class="note">${p.nt||''}</span></li>`+(WIN[id]?`<li class="win">${fig(WIN[id])}</li>`:'')}).join('');
 });
-$('#h1z').style.marginTop='26px';
+$('#h1z').style.marginTop='26px';$('#top').innerHTML=strip(TOP);
 const plate=ids=>ids.map(i=>`<li><button data-d="${i}">${D[i].y}: ${D[i].h}</button></li>`).join('');
-$('#lodes').innerHTML=LODES.map((l,i)=>`<details${i?'':' open'}><summary><h3>${l.h}</h3><span>${l.v}</span></summary><p>${l.p}</p><ol class="shaft">${l.r.map(([a,b])=>`<li><span class="yr">${P[a].yr||dig(P[a].y)}</span><div>${cell(a)}</div><div>${b?cell(b,'sp'):''}</div><span class="note"></span></li>`).join('')}</ol>${l.d.length?`<ul class="go">${plate(l.d)}</ul>`:''}</details>`).join('');
+$('#lodes').innerHTML=LODES.map((l,i)=>`<details${i?'':' open'}><summary><h3>${l.h}</h3><span>${l.v}</span></summary>${figs(LODEPIC[l.h])}<p>${l.p}</p><ol class="shaft">${l.r.map(([a,b])=>`<li><span class="yr">${P[a].yr||dig(P[a].y)}</span><div>${cell(a)}</div><div>${b?cell(b,'sp'):''}</div><span class="note"></span></li>`).join('')}</ol>${l.d.length?`<ul class="go">${plate(l.d)}</ul>`:''}</details>`).join('');
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
 $('#tolodes').onclick=()=>$('#z4').scrollIntoView({behavior:calm()});
 $('#totales').onclick=()=>$('#z5').scrollIntoView({behavior:calm()});
-$('#tales').innerHTML=TALES.map((t,i)=>`<details id="t-${t.id}"${i?'':' open'}><summary><h3>${t.h}</h3><span>${t.v}</span></summary><p>${t.p}</p><ol class="deep">${t.r.map(([g,n,s,w,id,hi])=>`<li class="${hi?'hi':w==='Uncertain'&&!id?'gap':''}"><span class="yr">${g}</span><div><b>${id?`<button data-p="${id}">${n}</button>`:n}</b>${s?`<p>${s}</p>`:''}<p class="who">${w}</p></div></li>`).join('')}</ol>${t.z?`<p class="fin">${t.z}</p>`:''}<p class="srcs">${t.s.map(s=>`<a href="${s[1]}">${s[0]}</a>`).join(' ')}</p></details>`).join('');
+$('#tales').innerHTML=TALES.map((t,i)=>`<details id="t-${t.id}"${i?'':' open'}><summary><img src="img/t-${t.id}.webp" width="132" height="132" alt="" loading="lazy" decoding="async"><h3>${t.h}</h3><span>${t.v}</span></summary>${figs(TALEPIC[t.id],'tall')}<p>${t.p}</p><ol class="deep">${t.r.map(([g,n,s,w,id,hi])=>`<li class="${hi?'hi':w==='Uncertain'&&!id?'gap':''}"><span class="yr">${g}</span><div><b>${id?`<button data-p="${id}">${n}</button>`:n}</b>${s?`<p>${s}</p>`:''}<p class="who">${w}</p></div></li>`).join('')}</ol>${t.z?`<p class="fin">${t.z}</p>`:''}<p class="srcs">${t.s.map(s=>`<a href="${s[1]}">${s[0]}</a>`).join(' ')}</p></details>`).join('');
 function legend(id){
   $$('dialog[open]').forEach(d=>d.close());
   const run=()=>{const e=$('#t-'+id);e.open=true;e.scrollIntoView({behavior:calm()})};
@@ -666,7 +748,7 @@ function map(v){
   $('#map').innerHTML=`<svg viewBox="0 0 ${g.w} ${g.h}" aria-hidden="true"><path d="${g.d}"/></svg>`+L.map(([p,i])=>{
     const X=(p[2]-x0)*g.k*g.s/g.w*100,Y=(y1-p[1])*g.s/g.h*100;
     return `<div class="pin" style="left:${X.toFixed(2)}%;top:${Y.toFixed(2)}%"><button data-l="${i}" aria-label="${p[0]}"><i></i></button><span class="${p[5][k]}">${p[0]}</span></div>`}).join('');
-  $('#gaz').innerHTML=L.map(([p,i])=>`<li><button data-l="${i}"><b>${p[0]}</b>${p[3]}</button></li>`).join('');
+  $('#gaz').innerHTML=L.map(([p,i])=>{const k=Object.keys(IMG).find(k=>IMG[k].l===p[0]&&k!=='arms');return `<li><button data-l="${i}"><span><b>${p[0]}</b>${p[3]}</span>${k?img(k,''):''}</button></li>`}).join('');
 }
 map('m');
 $('#views').onclick=e=>{const b=e.target.closest('[data-m]');if(b){map(b.dataset.m);$(`#views [data-m=${b.dataset.m}]`).focus()}};
@@ -683,10 +765,12 @@ $('#story').innerHTML=[
 ['The namesake in Utah',`John Rowe Moyle, the stonemason with the wooden leg, was born at Wendron in 1808, a year after Peter. His parents were James Moyle and Elizabeth Rowe. Wendron was full of Moyles, and how he was related to this line is uncertain. <a class="cite" href="https://en.wikipedia.org/wiki/John_Rowe_Moyle">Wikipedia</a>`],
 ['The other blue blood',`The best of it comes in sideways. Laurence Tremayne’s wife was Elizabeth, daughter of John Penrose of Methleigh, and her mother was Margery St Aubyn. The St Aubyns run back to Sir Mauger, knight of Georgeham and keeper of Lundy, who died in 1294. Of the two men who handed over Elizabeth’s marriage land in 1449, one was a Geoffrey St Aubyn. ${ci('d1440')} ${ci('d1449t')} ${ci('d1294')}`],
 ['Maureen’s side',`Annie Maud Jory went to the dressing floors at ten. Her father George was dressing tin at 14, one of thirteen children of James Jory, a sawyer who had moved from Chacewater to the edge of Redruth. James’s father Richard was a sawyer too, and was dead by 1861. On the Skewes side the next step is Thomas Henry’s birth certificate, from 1893, which will name his parents. ${ci('d1861j')} ${ci('d1864j')} ${ci('d1867')} ${ci('d1881j')} ${ci('d1893')}`]
-].map(([h,t])=>`<div><h2>${h}</h2><p>${t}</p></div>`).join('');
+].map(([h,t])=>`<div><h2>${h}</h2>${STORYPIC[h]?fig(STORYPIC[h],'inset'):''}<p>${t}</p></div>`).join('');
 $('#fix').innerHTML=FIX.map(f=>`<li>${f[0]} ${f[1]?ci(f[1]):''}</li>`).join('');
 $('#want').innerHTML=WANT.map(w=>`<li><b>${w[0]}</b> ${w[1]}</li>`).join('');
 $('#src').innerHTML=SRC.map(s=>`<li>${s[1]?`<a href="${s[1]}">${s[0]}</a>`:s[0]}</li>`).join('');
+
+$('#credits').innerHTML=Object.entries(IMG).map(([k,i])=>`<li><button data-i="${k}">${dated(k)}</button> ${i.u?`<a href="${i.u}">${i.by}</a>`:i.by}</li>`).join('');
 
 /* ---------- sheets ---------- */
 const sheet=$('#sheet'),find=$('#find');
@@ -698,6 +782,7 @@ function person(id){
   const row=(a,b)=>b?`<dt>${a}</dt><dd>${b}</dd>`:'';
   const mate=p.w||Object.values(P).filter(o=>o.w&&o.w[0]===id).map(o=>[Object.keys(P).find(k=>P[k]===o),o.w[1]])[0];
   show(`<h2 id="st">${p.n}</h2><p class="rel">${p.rel||(p.g?`Sean’s ${kin(p)}. Lucy and Ruby’s ${kin(p,1)}.`:'You are here.')}</p>
+  ${figs(of(id))}
   <dl>${row('Dates',p.y)}${row('Born',p.bp)}${row('Died',p.dp)}${row('Standing',p.r)}${mate?row('Married',`${P[mate[0]].n}${/unknown/.test(mate[1])?'':', '+mate[1]}`):''}${row('Children',(p.k||[]).map(k=>k[0]==='*'?`<b>${k.slice(1)}</b>`:k).join('; '))}</dl>
   <p>${p.t||''}</p>
   ${p.why?`<div class="proof ${p.ev}"><b>${EV[p.ev]}: parent of ${first(P[p.via].n)}</b>${p.why}</div>`:''}
@@ -709,17 +794,26 @@ function person(id){
 function paper(id){
   const d=D[id];
   show(`<h2 id="st">${d.h}</h2><p class="rel">${KIND[d.c]}, ${d.pl}, ${d.date||d.y}</p>
+  ${figs(PAPERPIC[id])}
   ${d.tb?`<table>${table(d.tb)}</table>`:`<dl>${d.f.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`}
   ${d.t?`<p style="margin-top:14px">${d.t}</p>`:''}
   <div class="proof"><b>${d.s==='seen'?'Read as a transcript for this page':'Cited in the source below'}</b>${d.ref?d.ref+'. ':''}<a href="${d.u}">${d.src}</a></div>
   <h3>People</h3>${people(d.p)}`);
 }
-function place(i){const p=PL[i];show(`<h2 id="st">${p[0]}</h2><p style="margin-top:12px">${p[3]}</p><h3>People</h3>${people(p[4])}`)}
+function place(i){const p=PL[i];show(`<h2 id="st">${p[0]}</h2>${figs(Object.keys(IMG).filter(k=>IMG[k].l===p[0]))}<p style="margin-top:12px">${p[3]}</p><h3>People</h3>${people(p[4])}`)}
+function picture(k){
+  const i=IMG[k],l=PL.findIndex(p=>p[0]===i.l),t=TALES.filter(t=>(TALEPIC[t.id]||[]).includes(k));
+  show(`<h2 id="st">${i.t}</h2>${i.y?`<p class="rel">${i.y}</p>`:''}<div class="full">${img(k)}</div><p>${i.c}</p>
+  <p class="by">${i.u?`<a href="${i.u}">${i.by}</a>`:i.by}</p>
+  ${i.p.length?`<h3>People</h3>${people(i.p)}`:''}
+  ${l>=0?`<h3>Place</h3><ul class="go"><li><button data-l="${l}">${i.l}</button></li></ul>`:''}
+  ${t.length?`<h3>Legends</h3><ul class="go">${t.map(t=>`<li><button data-t="${t.id}">${t.h}</button></li>`).join('')}</ul>`:''}`);
+}
 document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-p],[data-d],[data-l],[data-t],[data-x]');
+  const b=e.target.closest('[data-p],[data-d],[data-l],[data-t],[data-i],[data-x]');
   if(!b){if(e.target===sheet)sheet.close();if(e.target===find)find.close();return}
   if('x' in b.dataset)b.closest('dialog').close();
-  else if(b.dataset.p)person(b.dataset.p);else if(b.dataset.d)paper(b.dataset.d);else if(b.dataset.l)place(+b.dataset.l);else if(b.dataset.t)legend(b.dataset.t);
+  else if(b.dataset.p)person(b.dataset.p);else if(b.dataset.d)paper(b.dataset.d);else if(b.dataset.l)place(+b.dataset.l);else if(b.dataset.t)legend(b.dataset.t);else if(b.dataset.i)picture(b.dataset.i);
 });
 document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('g[data-p]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();person(g.dataset.p)}});
 
